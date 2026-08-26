@@ -1,0 +1,28 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="frameGradient" x1="5.44" y1="31.94" x2="58.6" y2="31.94" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#808080"/>
+      <stop offset="1" stop-color="#E6E6E6"/>
+    </linearGradient>
+    <linearGradient id="boardGradient" x1="47.31" y1="7.81" x2="10.46" y2="45.42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#999999"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Complete native Texture2D frame without the folded corner. -->
+  <path d="M5.44 5.37H58.6V58.52H5.44V5.37Z" fill="url(#frameGradient)"/>
+  <path d="M8.49 8.41H55.55V55.47H8.49V8.41Z" fill="url(#boardGradient)"/>
+
+  <!-- Complete native checker pattern, including the restored lower-right square. -->
+  <path opacity="0.8" d="M8.49 8.41H20.25V20.18H8.49V8.41ZM32 8.41H43.79V20.18H32V8.41ZM20.25 20.18H32V31.94H20.25V20.18ZM43.79 20.18H55.55V31.94H43.79V20.18ZM8.49 31.94H20.25V43.71H8.49V31.94ZM32 31.94H43.79V43.71H32V31.94ZM20.25 43.71H32V55.47H20.25V43.71ZM43.79 43.71H55.55V55.47H43.79V43.71Z" fill="#000000"/>
+
+  <!-- Detailed flame badge, geometrically matched to the final 16 px icon. -->
+  <path shape-rendering="crispEdges" d="M43.5 19H46.5V22H48V25H52.5V26.5H55.5V29.5H57V32.5H58.5V35.5H60V40H61.5V44.5H63V53.5H61.5V55H60V56.5H58.5V58H55.5V59.5H51V61H40.5V59.5H37.5V58H34.5V56.5H31.5V50.5H30V40H31.5V35.5H33V31H36V34H37.5V37H40.5V35.5H43.5V32.5H45V28H43.5V23.5H42V20.5H43.5V19ZM55.5 22H58.5V25H55.5V22ZM30 29.5H33V32.5H30V29.5Z" fill="#C83B46"/>
+  <path shape-rendering="crispEdges" d="M45 23.5H48V26.5H52.5V28H55.5V31H57V35.5H58.5V40H60V53.5H58.5V56.5H55.5V58H39V56.5H33V49H31.5V40H33V35.5H34.5V38.5H37.5V40H42V37H45V31H46.5V26.5H45V23.5Z" fill="#DF4744"/>
+  <path shape-rendering="crispEdges" d="M48 28H52.5V29.5H54V34H55.5V37H57V52H55.5V55H37.5V53.5H34.5V41.5H37.5V43H43.5V40H46.5V34H48V28Z" fill="#F05A42"/>
+  <path shape-rendering="crispEdges" d="M49.5 32.5H52.5V37H54V40H55.5V50.5H54V53.5H39V50.5H37.5V43H42V46H45V38.5H48V34H49.5V32.5Z" fill="#F67A42"/>
+  <path shape-rendering="crispEdges" d="M46.5 40H49.5V38.5H51V43H52.5V46H54V53.5H51V56.5H40.5V55H39V49H40.5V44.5H43.5V47.5H45V43H46.5V40Z" fill="#FFB34F"/>
+  <path shape-rendering="crispEdges" d="M45 46H48V43H49.5V47.5H52.5V52H51V55H42V53.5H40.5V49H43.5V46H45V46Z" fill="#FFF08A"/>
+  <path shape-rendering="crispEdges" d="M49.5 41.5H51V44.5H49.5V41.5Z" fill="#FFF9B8"/>
+</svg>
