@@ -36,8 +36,7 @@
     var noteCenter = noteRect.left + noteRect.width / 2;
     var panelCenter = panelRect.left + panelRect.width / 2;
     var fromLeft = noteCenter < panelCenter;
-    var mapHeight = Number(panelImage.dataset.mapHeight) || imageRect.height;
-    var mapScale = imageRect.height / mapHeight;
+    var mapScale = imageRect.height / panelImage.naturalHeight;
     var rowTop = Number(note.dataset.rowTop) * mapScale;
     var rowHeight = Number(note.dataset.rowHeight) * mapScale;
     var imageTop = imageRect.top - stageRect.top;
@@ -53,30 +52,26 @@
   }
 
   function layoutNotes() {
-    if (!singleSidedLayout.matches) {
-      notes.forEach(function (note) { note.style.removeProperty('top'); });
-      stage.style.removeProperty('height');
-      return;
-    }
-
-    var gap = 14;
-    var nextTop = panel.offsetTop;
-    var notesBottom = nextTop;
+    var oneSide = singleSidedLayout.matches;
+    var panelTop = panel.offsetTop;
+    var columnBottom = { left: panelTop - 14, right: panelTop - 14 };
 
     orderedNotes.forEach(function (note) {
-      note.style.top = Math.round(nextTop) + 'px';
-      notesBottom = nextTop + note.offsetHeight;
-      nextTop = notesBottom + gap;
+      var side = !oneSide && note.classList.contains('left') ? 'left' : 'right';
+      var labelTop = panelTop + (oneSide ? 0 : parseFloat(note.style.getPropertyValue('--label-y')));
+      var top = Math.max(labelTop, columnBottom[side] + 14);
+      note.style.top = top + 'px';
+      columnBottom[side] = top + note.offsetHeight;
     });
 
-    var panelBottom = panel.offsetTop + panel.offsetHeight;
-    stage.style.height = Math.ceil(Math.max(panelBottom + 120, notesBottom + 60)) + 'px';
+    var panelBottom = panelTop + panel.offsetHeight;
+    stage.style.height = Math.max(panelBottom + 120, columnBottom.left + 60, columnBottom.right + 60) + 'px';
   }
 
   function drawWire(note, stageRect, panelRect, imageRect, active) {
     var wire = geometryFor(note, stageRect, panelRect, imageRect);
     var reach = Math.abs(wire.endX - wire.startX);
-    var bend = Math.max(72, reach * .58);
+    var bend = reach * .58;
     var color = wireColor(note);
     var strokeColor = active ? highlightedWireColor(color) : color;
 
@@ -116,6 +111,7 @@
     var stageRect = stage.getBoundingClientRect();
     var panelRect = panel.getBoundingClientRect();
     var imageRect = panelImage.getBoundingClientRect();
+    if (!panelImage.naturalHeight) return;
     var ratio = Math.max(1, window.devicePixelRatio || 1);
     var width = Math.round(stageRect.width);
     var height = Math.round(stageRect.height);

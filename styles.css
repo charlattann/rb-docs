@@ -8,11 +8,11 @@
   --faint: #6d7277;
   --border: #2b2f33;
   --footer-background: #101214;
-  --stage-width: 1700px;
-  --panel-width: 503px;
-  --panel-height: 2425px;
+  --stage-width: min(1700px, calc(100vw - 72px));
+  --panel-width: 510px;
+  --panel-height: 2362px;
   --panel-top: 62px;
-  --note-width: 408px;
+  --note-width: min(408px, calc((var(--stage-width) - var(--panel-width) - 68px) / 2));
   --one-side-gap: 80px;
 }
 
@@ -298,11 +298,8 @@ h1 {
 }
 .plugin-panel img {
   display: block;
-  width: 503px;
-  min-width: 503px;
-  max-width: none;
-  height: 2425px;
-  object-fit: contain;
+  width: 100%;
+  height: auto;
 }
 
 .note {
@@ -447,12 +444,14 @@ h1 {
   transform: scale(1.04);
 }
 
-.filter-extension {
+.filter-extension,
+.changelog {
   width: min(calc(100% - 72px), 960px);
   margin-inline: auto;
   padding: 64px 0 78px;
 }
-.filter-extension h2 {
+.filter-extension h2,
+.changelog h2 {
   margin: 0 0 20px;
   color: #eceeef;
   font-size: 24px;
@@ -473,6 +472,25 @@ h1 {
   font-family: "JetBrains Mono", monospace;
   font-size: .9em;
 }
+.changelog {
+  border-top: 1px solid var(--border);
+}
+.changelog h3 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 15px;
+  font-weight: 500;
+}
+.changelog ul {
+  margin: 0;
+  padding-inline-start: 20px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.changelog li + li { margin-top: 6px; }
+.changelog strong { color: var(--text); }
 .page-footer {
   display: flex;
   flex-wrap: wrap;
@@ -489,6 +507,7 @@ h1 {
 .page-footer::before { top: 0; }
 
 @media (max-width: 1100px) {
+  :root { --note-width: 408px; }
   .map-stage {
     width: calc(var(--panel-width) + var(--one-side-gap) + var(--note-width));
     min-width: calc(var(--panel-width) + var(--one-side-gap) + var(--note-width));
@@ -525,7 +544,8 @@ h1 {
   .quick-start { width: calc(100% - 36px); padding: 32px 0 38px; }
   .quick-start ol { grid-template-columns: 1fr 1fr; }
   .map-viewport { padding-inline: 18px; }
-  .filter-extension { width: calc(100% - 36px); padding: 50px 0 62px; }
+  .filter-extension,
+  .changelog { width: calc(100% - 36px); padding: 50px 0 62px; }
 }
 
 @media (max-width: 560px) {

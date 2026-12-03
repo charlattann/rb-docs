@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Retro Baker — Interface Reference</title>
-  <meta name="description" content="A visual reference for the non-obvious parts of Retro Baker in Unreal Engine 5.8.">
+  <meta name="description" content="A visual reference for the non-obvious parts of Retro Baker in Unreal Engine.">
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/retrobaker-logo.svg?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,11 +64,11 @@
           <canvas class="wire-canvas" aria-hidden="true"></canvas>
 
           <figure class="plugin-panel">
-            <img src="assets/plugin-interface.png" width="1006" height="4850" data-map-height="2425" alt="Retro Baker in Scene Actor mode with its primary controls expanded">
+            <img src="assets/plugin-interface.png" width="508" height="2360" alt="Retro Baker in Scene Actor mode with its primary controls expanded">
           </figure>
 
           <!-- Source modes -->
-          <button class="note left utility mode-note" style="--label-y:32px" data-row-top="31" data-row-height="64" type="button">
+          <button class="note left utility mode-note" style="--label-y:32px" data-row-top="42" data-row-height="29" type="button">
             <b>Bake Mode</b>
             <span class="mode-list">
               <span class="mode-row"><strong>Material</strong><span>Uses Material assets from the Content Browser. Always bakes full-frame; geometry controls do not apply.</span></span>
@@ -79,125 +79,133 @@
           </button>
 
           <!-- Icon-only row actions -->
-          <button class="note right utility" style="--label-y:94px" data-row-top="129" data-row-height="30" type="button">
+          <button class="note right utility" style="--label-y:96px" data-row-top="123" data-row-height="31" type="button">
             <b>Target row tools</b>
             <span>Use the compatible editor selection, focus the assigned Actor, pick one from the level, or remove the row.</span>
           </button>
-          <button class="note right utility" style="--label-y:226px" data-row-top="257" data-row-height="34" type="button">
+          <button class="note right utility" style="--label-y:226px" data-row-top="252" data-row-height="34" type="button">
             <b>Preset row tools</b>
             <span>Apply this snapshot, overwrite it from the live settings, or return it to the ordinary Baker Log.</span>
           </button>
-          <button class="note right utility" style="--label-y:392px" data-row-top="432" data-row-height="34" type="button">
+          <button class="note right utility" style="--label-y:374px" data-row-top="393" data-row-height="34" type="button">
             <b>Baker Log actions</b>
             <span>Re-run with the record’s settings, open its full log or error, or pin it as a named preset.</span>
           </button>
 
           <!-- Content -->
-          <button class="note left content geometry" style="--label-y:480px" data-row-top="607" data-row-height="27" type="button">
+          <button class="note left content geometry" style="--label-y:455px" data-row-top="601" data-row-height="27" type="button">
             <b>Bake From Geometry</b>
             <span><strong>On:</strong> forces every supported mesh through geometry-aware baking. For Static Meshes, a unique UV0 is preserved; otherwise Retro Baker reuses another unique UV channel before generating a fallback atlas. <strong>Off:</strong> every material uses the faster full-frame path. Mesh-dependent inputs are replaced with defaults and reported as a warning.</span>
           </button>
-          <button class="note right content" style="--label-y:574px" data-row-top="634" data-row-height="27" type="button">
+          <button class="note right content" style="--label-y:548px" data-row-top="628" data-row-height="27" type="button">
             <b>Base Color &amp; Opacity</b>
             <span>Always baked. The disabled checked box is informational, not a setting.</span>
           </button>
-          <button class="note left content" style="--label-y:660px" data-row-top="661" data-row-height="27" type="button">
+          <button class="note left content" style="--label-y:642px" data-row-top="655" data-row-height="27" type="button">
             <b>Normal Detail</b>
             <span>Adds normal maps, layered normals, and mesh-surface detail. Turning it off also disables Height / Displacement.</span>
           </button>
-          <button class="note right content" style="--label-y:674px" data-row-top="688" data-row-height="27" type="button">
+          <button class="note right content" style="--label-y:646px" data-row-top="682" data-row-height="27" type="button">
             <b>Height / Displacement</b>
             <span>Converts connected displacement into extra normal relief. Requires both Geometry and Normal Detail.</span>
           </button>
-          <button class="note right content" style="--label-y:772px" data-row-top="715" data-row-height="27" type="button">
+          <button class="note right content" style="--label-y:742px" data-row-top="709" data-row-height="27" type="button">
             <b>Material Response</b>
             <span>Adds source roughness, metallic, and specular response to the fake light. Off keeps diffuse shading and normal relief.</span>
           </button>
 
           <!-- Lighting direction -->
-          <button class="note left light" style="--label-y:856px" data-row-top="833" data-row-height="189" type="button">
+          <button class="note left light" style="--label-y:828px" data-row-top="827" data-row-height="190" type="button">
             <b>Direction disc</b>
             <span>Drag in two dimensions to edit the same Angle and Distance values shown below it.</span>
           </button>
-          <button class="note right light" style="--label-y:1008px" data-row-top="1049" data-row-height="27" type="button">
+          <button class="note right light" style="--label-y:993px" data-row-top="1043" data-row-height="27" type="button">
             <b>Distance</b>
             <span>Not world-space distance. Larger values move the fake light from the material centre toward the disc edge.</span>
           </button>
-          <button class="note left light" style="--label-y:1046px" data-row-top="1076" data-row-height="27" type="button">
+          <button class="note left light" style="--label-y:1046px" data-row-top="1070" data-row-height="27" type="button">
             <b>Surface Rotation</b>
             <span>Rotates the baked light direction in 90° steps to compensate for source orientation; the two toggles below mirror it.</span>
           </button>
-          <button class="note right light" style="--label-y:1168px" data-row-top="1186" data-row-height="54" type="button">
+          <button class="note right light" style="--label-y:1152px" data-row-top="1180" data-row-height="54" type="button">
             <b>Directional / Ambient</b>
             <span>Directional controls the fake key light. Ambient sets the non-directional base illumination.</span>
           </button>
 
           <!-- Material response and tone -->
-          <button class="note left response" style="--label-y:1270px" data-row-top="1323" data-row-height="27" type="button">
+          <button class="note left response" style="--label-y:1245px" data-row-top="1317" data-row-height="27" type="button">
             <b>Specular</b>
             <span>Scales the complete fake-light specular contribution without changing the source material channel.</span>
           </button>
-          <button class="note right response" style="--label-y:1292px" data-row-top="1350" data-row-height="27" type="button">
+          <button class="note right response" style="--label-y:1280px" data-row-top="1344" data-row-height="27" type="button">
             <b>Roughness</b>
             <span>0 is minimally rough, 1 preserves the source, and values above 1 make the result more matte.</span>
           </button>
-          <button class="note left response" style="--label-y:1368px" data-row-top="1377" data-row-height="27" type="button">
+          <button class="note left response" style="--label-y:1343px" data-row-top="1371" data-row-height="27" type="button">
             <b>Normal</b>
             <span>0 flattens normal relief, 1 preserves it, and values above 1 amplify it.</span>
           </button>
-          <button class="note right response" style="--label-y:1388px" data-row-top="1404" data-row-height="27" type="button">
+          <button class="note right response" style="--label-y:1376px" data-row-top="1398" data-row-height="27" type="button">
             <b>Ambient Occlusion</b>
             <span>0 ignores AO, 1 preserves it, and values above 1 deepen the occlusion.</span>
           </button>
-          <button class="note right response" style="--label-y:1484px" data-row-top="1487" data-row-height="27" type="button">
+          <button class="note right response" style="--label-y:1472px" data-row-top="1481" data-row-height="27" type="button">
             <b>Highlight Compression</b>
             <span>Compresses bright lighting values to retain detail and reduce clipping.</span>
           </button>
 
           <!-- Texture and filters -->
-          <button class="note left texture" style="--label-y:1514px" data-row-top="1553" data-row-height="27" type="button">
+          <button class="note left texture" style="--label-y:1500px" data-row-top="1547" data-row-height="27" type="button">
             <b>Resolution</b>
             <span>Scales the reference texture. Power-of-two sizes snap to mip levels; other sizes use the exact percentage.</span>
           </button>
-          <button class="note right texture" style="--label-y:1580px" data-row-top="1580" data-row-height="27" type="button">
+          <button class="note right texture" style="--label-y:1567px" data-row-top="1574" data-row-height="27" type="button">
             <b>Unfiltered</b>
             <span>Uses nearest-neighbor sampling on generated textures to preserve hard pixel edges.</span>
           </button>
-          <button class="note left filter" style="--label-y:1680px" data-row-top="1725" data-row-height="28" type="button">
+          <button class="note left filter" style="--label-y:1700px" data-row-top="1773" data-row-height="28" type="button">
             <b>Filter order</b>
             <span>Filters run from top to bottom. Each result becomes the next filter’s input, so reordering changes the output.</span>
           </button>
-          <button class="note left filter" style="--label-y:1848px" data-row-top="1890" data-row-height="27" type="button">
+          <button class="note left filter" style="--label-y:1810px" data-row-top="1885" data-row-height="27" type="button">
             <b>Filter Opacity</b>
             <span>Blends this filter’s completed result over its input. At 0, the image passes through unchanged.</span>
           </button>
-          <button class="note right filter" style="--label-y:1894px" data-row-top="1917" data-row-height="29" type="button">
+          <button class="note right filter" style="--label-y:1790px" data-row-top="1801" data-row-height="30" type="button">
             <b>Eye toggle</b>
             <span>Skips this filter during baking without deleting it from the stack.</span>
           </button>
 
           <!-- Output -->
-          <button class="note right output" style="--label-y:2028px" data-row-top="2065" data-row-height="27" type="button">
+          <button class="note right output" style="--label-y:1904px" data-row-top="1950" data-row-height="27" type="button">
             <b>Write</b>
             <span>Texture writes textures only. Material Instance also creates or updates instances. Actor Copy additionally duplicates the source-specific scene content.</span>
           </button>
-          <button class="note left output" style="--label-y:2098px" data-row-top="2173" data-row-height="69" type="button">
+          <button class="note left output" style="--label-y:1922px" data-row-top="1977" data-row-height="27" type="button">
+            <b>Bake Separate Normal Map</b>
+            <span>Bakes a separate normal texture alongside the color texture, even when Normal Detail is off.</span>
+          </button>
+          <button class="note left output" style="--label-y:2033px" data-row-top="2085" data-row-height="69" type="button">
             <b>Surface parent</b>
-            <span>Parent for generated surface Material Instances. It must expose the texture parameter named below.</span>
+            <span>Parent for generated surface Material Instances. It uses the Base Color parameter and can also use a separate Normal parameter.</span>
           </button>
-          <button class="note right output" style="--label-y:2182px" data-row-top="2242" data-row-height="69" type="button">
+          <button class="note right output" style="--label-y:2113px" data-row-top="2154" data-row-height="69" type="button">
             <b>Decal parent</b>
-            <span>Must use Deferred Decal, a Translucent blend, and expose the texture parameter below.</span>
+            <span>Must use Deferred Decal, a Translucent blend, and expose the Base Color parameter below.</span>
           </button>
-          <button class="note left output" style="--label-y:2205px" data-row-top="2311" data-row-height="27" type="button">
-            <b>Texture Parameter</b>
-            <span>The matching parameter in each parent material receives the baked texture.</span>
+          <button class="note left output" style="--label-y:2150px" data-row-top="2223" data-row-height="27" type="button">
+            <b>Base Color Parameter in Parent</b>
+            <span>The matching parameter in each parent material receives the baked color texture.</span>
           </button>
-          <button class="note left output" style="--label-y:2310px" data-row-top="2367" data-row-height="27" type="button">
+          <button class="note right output" style="--label-y:2218px" data-row-top="2250" data-row-height="27" type="button">
+            <b>Normal Parameter in Parent</b>
+            <span>The texture parameter in the surface parent that receives the separate normal map.</span>
+          </button>
+          <button class="note left output" style="--label-y:2264px" data-row-top="2306" data-row-height="27" type="button">
             <b>Nanite Triangles</b>
             <span>Sets the Nanite fallback triangle share rasterized by Geometry Mode. 0 uses the source mesh’s existing fallback. A duplicated mesh receives the exact topology that was baked.</span>
           </button>
-          <button class="note right output" style="--label-y:2342px" data-row-top="2394" data-row-height="28" type="button">
+          <button class="note right output" style="--label-y:2321px" data-row-top="2333" data-row-height="27" type="button">
             <b>Source LOD</b>
             <span>For non-Nanite sources, All LODs keeps the chain; LOD0–5 flattens the duplicate to one selected LOD.</span>
           </button>
@@ -215,6 +223,16 @@
         <p>
           Editable <code>UPROPERTY</code> values appear in the inline filter editor and are persisted by Retro Baker. The inherited <code>Enabled</code> and <code>Opacity</code> controls are handled automatically. Concrete native subclasses from loaded C++ modules appear in the filter picker; Blueprint filters are not supported.
         </p>
+      </section>
+      <section class="changelog" aria-labelledby="changelog-title">
+        <h2 id="changelog-title">Changelog</h2>
+        <h3>1.0.4</h3>
+        <ul>
+          <li>Added <strong>Bake Separate Normal Map</strong> to save a separate normal texture alongside the baked color texture.</li>
+          <li>Fixed the <strong>Bake From Geometry</strong> checkbox.</li>
+          <li>Fixed an editor crash related to asset validation during baking.</li>
+          <li>Added support for Unreal Engine 5.5.</li>
+        </ul>
       </section>
     </section>
   </main>
